@@ -220,3 +220,36 @@ days; reconnect if Google requires authorization again. Disconnecting removes
 the local credentials and cached Google data, but does not revoke the Google
 grant. To revoke access, also remove the app in your Google Account's
 third-party connections.
+
+# Wishlist
+
+Open **Wishlist** and choose **Add item** to paste a product link. **Fetch
+details** reads the page's product metadata when available; review or edit the
+name, price, currency, and photo before saving. Amazon and eBay pages are
+supported when they provide product details, but sites may block automatic
+lookups or omit details from their page response. Enter details manually if a
+lookup is refused or returns no product information. Photos can be selected
+from a local file.
+Product links are opened in the browser when their cards are selected.
+
+Create custom categories with **New category** and choose a color. Switch
+between the colored category tabs to view items in a square-photo grid. Item
+details, category colors, and product/photo links are stored in the local
+database. Use **Edit** on a card to update its details or re-crop its photo:
+drag to reposition the image and adjust the zoom for the square crop. Use
+**Delete** to remove an item after confirming. **Manage categories** lets you
+rename, recolor, and delete categories; deleting a category moves its items to
+Uncategorized. Items default to most recently added and can also be sorted by
+oldest added, name, or price. The prominent total reflects the current tab and
+reports separate amounts for each currency.
+
+Use the status dropdown on a card to choose **Unpurchased**, **Pre-ordered**, or
+**Purchased**. These states replace each other. Pre-ordered items show a blue
+dot; Purchased items retain their original category, appear only in Purchased,
+and are greyed out. Choose another status to change or restore an item. Existing
+databases need `uv run python -m alembic upgrade head` before starting this
+version. Existing items receive the new creation timestamp during that upgrade;
+their original add times were not previously recorded. Fetching product details
+and displaying remote photos requires internet access. Product pages receive
+the ordinary request for their URL; only public HTTP(S) links on standard web
+ports are fetched.

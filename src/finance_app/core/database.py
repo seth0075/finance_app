@@ -30,6 +30,7 @@ def initialize_database():
 
     import_module("finance_app.integrations.google_calendar.models")
     import_module("finance_app.features.finances.models")
+    import_module("finance_app.features.wishlist.models")
     inspector = inspect(engine)
     if inspector.has_table("calendar_events"):
         columns = {column["name"] for column in inspector.get_columns("calendar_events")}
@@ -42,5 +43,11 @@ def initialize_database():
         if "color" not in columns:
             raise RuntimeError(
                 "Finance database needs upgrading. Run: uv run python -m alembic upgrade head"
+            )
+    if inspector.has_table("wishlist_items"):
+        columns = {column["name"] for column in inspector.get_columns("wishlist_items")}
+        if not {"purchased", "preordered", "created_at"}.issubset(columns):
+            raise RuntimeError(
+                "Wishlist database needs upgrading. Run: uv run python -m alembic upgrade head"
             )
     Base.metadata.create_all(bind=engine)

@@ -9,6 +9,7 @@ from finance_app.core.database import initialize_database
 from finance_app.features.calendar.viewmodel import CalendarViewModel
 from finance_app.features.finances.viewmodel import FinanceViewModel
 from finance_app.features.tasks.viewmodel import TaskViewModel
+from finance_app.features.wishlist.viewmodel import WishlistViewModel
 from finance_app.integrations.google_calendar.viewmodel import GoogleCalendarViewModel
 from finance_app.integrations.plaid.viewmodel import PlaidViewModel
 
@@ -24,6 +25,7 @@ def main():
     calendar_viewmodel = CalendarViewModel()
     google_viewmodel = GoogleCalendarViewModel()
     finance_viewmodel = FinanceViewModel()
+    wishlist_viewmodel = WishlistViewModel()
     plaid_viewmodel = PlaidViewModel(finance_viewmodel)
     google_viewmodel.cacheChanged.connect(calendar_viewmodel._refresh)
 
@@ -32,6 +34,7 @@ def main():
         "calendarViewModel": calendar_viewmodel,
         "googleViewModel": google_viewmodel,
         "financeViewModel": finance_viewmodel,
+        "wishlistViewModel": wishlist_viewmodel,
         "plaidViewModel": plaid_viewmodel,
     })
 

@@ -12,6 +12,7 @@ from finance_app.features.tasks.models import Task
 
 import_module("finance_app.integrations.google_calendar.models")
 import_module("finance_app.features.finances.models")
+import_module("finance_app.features.wishlist.models")
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

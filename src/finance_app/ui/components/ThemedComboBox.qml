@@ -75,6 +75,7 @@ ComboBox {
         }
 
         background: Rectangle {
+            objectName: "themedComboBoxPopupBackground"
             radius: Theme.radiusSmall
             color: Theme.inputBackground
             border.color: Theme.border

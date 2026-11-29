@@ -16,6 +16,7 @@ ApplicationWindow {
     property QtObject googleViewModel
     property QtObject financeViewModel
     property QtObject plaidViewModel
+    property QtObject wishlistViewModel
 
     visible: true
     width: 1200
@@ -56,7 +57,7 @@ ApplicationWindow {
 
         Component {
             id: wishlistPage
-            Wishlist {}
+            Wishlist { wishlistViewModel: window.wishlistViewModel }
         }
 
         Component {
